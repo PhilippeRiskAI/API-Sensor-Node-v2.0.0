@@ -1,0 +1,65 @@
+mqtt:
+  sensor:
+    - name: "Bathroom Temperature"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "°C"
+      value_template: "{{ value_json.t }}"
+      device_class: temperature
+
+    - name: "Bathroom Humidity"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.h }}"
+      device_class: humidity
+
+    - name: "Bathroom Pressure"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "hPa"
+      value_template: "{{ value_json.p }}"
+      device_class: atmospheric_pressure
+
+    - name: "Bathroom Light"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "lx"
+      value_template: "{{ value_json.l }}"
+      device_class: illuminance
+
+    - name: "Bathroom Gas"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "kΩ"
+      value_template: "{{ value_json.g }}"
+
+    - name: "Bathroom Altitude"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "m"
+      value_template: "{{ value_json.a }}"
+
+    - name: "Bathroom eCO2"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "ppm"
+      value_template: "{{ value_json.eco2 }}"
+      device_class: carbon_dioxide
+
+    - name: "Bathroom TVOC"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "ppb"
+      value_template: "{{ value_json.tvoc }}"
+
+    - name: "Bathroom WiFi RSSI"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "dBm"
+      value_template: "{{ value_json.rssi }}"
+      device_class: signal_strength
+
+    - name: "Bathroom Uptime"
+      state_topic: "/home/sensor_node/bathroom"
+      unit_of_measurement: "min"
+      value_template: "{{ value_json.uptime }}"
+
+  binary_sensor:
+    - name: "Bathroom Motion"
+      state_topic: "/home/sensor_node/bathroom"
+      value_template: "{{ value_json.motion }}"
+      device_class: motion
+      payload_on: "ON"
+      payload_off: "OFF"
